@@ -1,6 +1,8 @@
-# Lafayette x HackNC
+<h1 align="center">Vigil</h1>
 
-One-hour hackathon project for Lafayette x HackNC.
+<p align="center">Triage for a property manager's inbox, built in one hour at Lafayette x HackNC.</p>
+
+<img src=".github/images/banner.png" width="100%" alt="Vigil">
 
 ## Request inbox
 
