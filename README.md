@@ -1,8 +1,10 @@
-<h1 align="center">Vigil</h1>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/cover.jpg">
+  <source type="image/avif" srcset=".github/images/cover.avif">
+  <img src=".github/images/cover.webp" width="100%" alt="Vigil: triage for a property manager's inbox">
+</picture>
 
 <p align="center">Triage for a property manager's inbox, built in one hour at Lafayette x HackNC.</p>
-
-<img src=".github/images/banner.png" width="100%" alt="Vigil">
 
 ## Request inbox
 
