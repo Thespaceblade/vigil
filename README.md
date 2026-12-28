@@ -1,6 +1,10 @@
-# Lafayette x HackNC
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/cover.jpg">
+  <source type="image/avif" srcset=".github/images/cover.avif">
+  <img src=".github/images/cover.webp" width="100%" alt="Vigil: triage for a property manager's inbox">
+</picture>
 
-One-hour hackathon project for Lafayette x HackNC.
+<p align="center">Triage for a property manager's inbox, built in one hour at Lafayette x HackNC.</p>
 
 ## Request inbox
 
