@@ -346,7 +346,10 @@ function onChatSubmit(e) {
 }
 
 async function finishChat() {
+  if (chat.busy) return;
   chat.busy = true;
+  $("#chatDone").hidden = true;
+  $("#retrySend").hidden = true;
   $("#composerRow").hidden = true;
   $("#choices").replaceChildren();
   const waiting = addBubble("bot", "Sending this to the desk…");
@@ -360,8 +363,20 @@ async function finishChat() {
     if (!res.ok) throw new Error(res.status);
     saved = await res.json();
   } catch {
+    // Opened as a plain file there is no server, so the demo keeps the request on this page.
+    if (location.protocol !== "file:") {
+      const emergency = classify(payload.body) === "emergency";
+      waiting.textContent = "Your message was not sent. "
+        + (emergency ? safetyNote(payload.body) : "Try again, or call Luis at 919-555-0100.");
+      chat.busy = false;
+      $("#retrySend").hidden = false;
+      $("#sendAnother").hidden = $("#toDesk").hidden = true;
+      $("#chatDone").hidden = false;
+      return;
+    }
     saved = { ...payload, id: "N" + (state.requests.length + 1), received_at: new Date().toISOString(), reply: "" };
   }
+  $("#sendAnother").hidden = $("#toDesk").hidden = false;
   const r = enrich({ ...saved, isNew: true });
   state.requests = markFollowUps([r, ...state.requests]);
   state.freshId = r.id;
@@ -409,6 +424,7 @@ function init() {
   $("#showDesk").addEventListener("click", () => showScreen("desk"));
   $("#toDesk").addEventListener("click", () => showScreen("desk"));
   $("#sendAnother").addEventListener("click", resetChat);
+  $("#retrySend").addEventListener("click", finishChat);
   window.addEventListener("hashchange", () => showScreen(location.hash === "#resident" ? "resident" : "desk"));
   resetChat();
   showScreen(location.hash === "#resident" ? "resident" : "desk");

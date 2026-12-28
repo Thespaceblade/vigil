@@ -1,6 +1,6 @@
 # Demo requests
 
-Paste these into **+ New request** with problem type left on “Detect automatically.” Name and phone can be anything. Unit is in the message.
+Open **Resident** and answer the questions. Name and phone can be anything. Choose “Not sure” for the property, skip the unit, then paste one of these as the message. **Open the desk** shows how it was sorted.
 
 ## 1. Emergency
 

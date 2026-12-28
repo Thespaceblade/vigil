@@ -114,11 +114,9 @@ def api_add_request(payload: dict) -> dict:
         sender=sender,
         unit=str(payload.get("unit") or "").strip(),
     )
-    request = to_request(result)
-    chosen_property = str(payload.get("property") or "").strip()
-    if chosen_property and not request["property"]:
-        request["property"] = chosen_property
-    return request
+    # Saved on the stored result, so the desk still has it after a reload.
+    result["property"] = str(payload.get("property") or "").strip()
+    return to_request(result)
 
 
 app.mount("/", StaticFiles(directory=str(ROOT / "frontend"), html=True), name="frontend")

@@ -37,7 +37,7 @@ def to_request(result: dict) -> dict:
         "channel": result.get("channel") or "",
         "sender": result.get("from") or "",
         "contact": result.get("from") or "",
-        "property": PREFIX_PROPERTY.get(unit[:1], ""),
+        "property": PREFIX_PROPERTY.get(unit[:1]) or result.get("property") or "",
         "unit": unit,
         "body": result.get("body") or "",
         "category": category,
